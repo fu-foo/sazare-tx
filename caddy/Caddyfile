@@ -1,0 +1,19 @@
+{
+    auto_https disable_redirects
+    local_certs
+    servers {
+        protocols h1
+    }
+}
+
+# sazare-tx TLS frontend (used as Inferno's txServer)
+host.docker.internal:443, localhost:443 {
+    tls internal
+    reverse_proxy host.docker.internal:3600
+}
+
+# sazare main FHIR server TLS frontend (used as Inferno's `url` input)
+host.docker.internal:8443, localhost:8443 {
+    tls internal
+    reverse_proxy host.docker.internal:8080
+}

@@ -1,0 +1,28 @@
+# Build artifacts
+/target
+
+# SQLite cache
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Local config (use config.example.yaml as template)
+config.yaml
+*.bak
+
+# Caddy state (contains generated TLS private keys — never commit!)
+caddy/data/
+caddy/config/
+
+# Personal scratch
+memo.txt
+
+# Claude Code
+.claude/
+CLAUDE.md
+.claude.local.md
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
